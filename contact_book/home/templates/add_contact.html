@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Contact</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f5f9;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            font-size: small;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #b4c2d2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e4e5e6;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📱 Add Contact</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter name" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="number" placeholder="Enter phone number" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter email" required>
+
+        <label>Date of Birth</label>
+        <input type="date" name="dob" required>
+
+        <button type="submit">Add Contact</button>
+
+    </form>
+
+    <a class="back" href="/">← Back to Contact Book</a>
+
+</div>
+
+</body>
+</html>

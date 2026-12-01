@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Contact Book</title>
+    
+
+    <style>
+
+        body {
+            display: flexbox;
+            font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background: #f2f5f9;
+            margin: 0;
+        }
+
+        .header {
+            background: #222222;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .add {
+            display: block;
+            width: 80px;
+            margin: 15px auto;
+            padding: 12px;
+            text-align: center;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+        }
+
+        .contacts {
+            width: 90%;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .number {
+            color: #555;
+        }
+
+        .buttons {
+            margin-top: 15px;
+        }
+
+        .buttons a,
+        .buttons button {
+            display: inline-block;
+            padding: 9px 14px;
+            margin: 4px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .whatsapp {
+            background: #25D366;
+        }
+
+        .email {
+            background: #007bff;
+        }
+
+        .dob {
+            background: #ff9800;
+        }
+
+        .delete {
+            background: #dc3545;
+        }
+
+        .dob-text {
+            display: none;
+            margin-top: 12px;
+            padding: 10px;
+            background: #fff3cd;
+            border-radius: 6px;
+            color: #856404;
+        }
+        .edit{
+            background-color: #544d34;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Contact Book</h1>
+    <p>Manage Your Contacts </p>
+</div>
+
+
+<a class="add" href="{% url 'add_contact' %}">Add Contact</a>
+
+
+<div class="contacts">
+    {% for contact in contacts %}
+    <div class="card">
+        <h2> {{ contact.name }}</h2>
+        <p class="number">  {{ contact.number }}</p>
+        <p>
+            {{ contact.email }}
+        </p>
+
+
+        <div class="buttons">
+
+            <!-- WhatsApp -->
+            <a
+                class="whatsapp"
+                href="https://wa.me/{{ contact.number }}"
+                target="_blank">
+                WhatsApp
+            </a>
+
+
+            <!-- Email -->
+            <a
+                class="email"
+                href="mailto:{{ contact.email }}">
+                Email
+            </a>
+
+
+            <!-- DOB -->
+            <button
+                class="dob"
+                onclick="showDOB('dob{{ contact.id }}')">
+                🎂 DOB
+            </button>
+
+
+            <!-- Delete -->
+            <a
+                class="delete"
+                href="{% url 'delete_contact' contact.id %}"
+                onclick="return confirm('Delete this contact?')">
+                Delete
+            </a>
+            <a class="edit" href="{% url 'edit_contact' contact.id %}">
+             Edit
+          </a>
+
+        </div>
+
+
+        <div
+            id="dob{{ contact.id }}"
+            class="dob-text">
+
+            🎂 Date of Birth:
+            <strong>{{ contact.dob }}</strong>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+        <h2 style="text-align:center;">
+            No contacts available.
+        </h2>
+
+    {% endfor %}
+
+</div>
+
+
+<script>
+
+function showDOB(id) {
+
+    let dob = document.getElementById(id);
+
+    if (dob.style.display === "none" || dob.style.display === "") {
+        dob.style.display = "block";
+    }
+    else {
+        dob.style.display = "none";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
